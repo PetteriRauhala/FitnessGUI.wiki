@@ -7,7 +7,7 @@ Komennolla `pyuic6 mainwindow.ui -o MainWindow.py` luodaan Python-tiedosto ohjel
 
 `.ui-` tiedostosta käännetyn Python-sovelluksen heikkoutena on se, että tiedostoon käsin kirjoitetut ohjelmarivit häviävät, mikäli `.ui`-tiedostoa muokataan ja se käännetään uudelleen. Tämän voi estää jakamalla sovellus moduuleiksi, jossa käyttöliittymän elementit tuodaan `import-`komennolla varsinaisen toiminnallisen ohjelmakoodin sisältämään tiedostoon. Toinen vaihtoehto on se, että `.ui`-tiedostoa ei käännetä, vaan se ladataan erillisellä komennolla sovelluksen määrittelevässä luokassa.
 
-# UI-tiedoston lataaminen sovellukseen
+## UI-tiedoston lataaminen sovellukseen
 Monimutkaisemmissa sovelluksissa saatetaan käyttää useita eri tiedoissa määriteltyjä `.ui-`tiedostoja erilaisten ikkunoiden muodostamiseen. Seuraavassa koodikatkelmassa on minimalistinen esimerkki, miten käyttöliittymä ladataan ja sen kontrollit ja indikaattorit määritellään. Kontrollilla (Control) tarkoitetaan käyttöliittymän elementtiä, johon syötetään tietoa tai jonka avulla hallitaan sovelluksen toimintaa. Indikaattori taas on elementti, joka näyttää käyttäjälle tietoja datasta tai sovelluksen tilasta.
 ```python
 
@@ -67,7 +67,7 @@ if __name__ == '__main__':
 
 ⚠️ Edellisessä esimerkissä luotiin luokkaan kentät (tulevan olion ominaisuudet) kutakin käyttöliittymäelementtiä varten. Tätä ei välttämättä tarvitse tehdä erikseen, vaan sovellus voi käyttää .ui-tiedostoon määriteltyjen elementtien nimiä viittaamalla niihin suoraan. Intellisense ei kuitenkaan osaa näyttää näitä elementtien nimiä. Jos niille tehdään vastineet luokan määritykseen, intellisense osaa näyttää nämä kentät. Kentän nimi ei kuitenkaan saa olla sama kuin elementin nimi tyyliin `self.firstNameLineEdit = self.firstNameLineEdit`, koska siitä syntyy kehäviittaus. Jos taas kentän määrittelee tyyliin `self.firstNameLE = self.firstNameLineEdit` koodi toimii halutulla tavalla eli Intellisense tuntee `self.firstNameLE:n`
 
-# Tärkeimmät elementit
+## Tärkeimmät elementit
 Qt Designerin avulla voi luoda käyttöliittymän eli ns. lomakkeen (form) peruselementit sekä joukon erikoiselementtejä. Tärkeimmät kontrollit, jotka löytyvät kaikista muistakin käyttöliittymätyökaluista ovat:
 
 - Line Edit - tekstikenttä, johon yleensä syötetään yksirivinen merkkijono (1)
@@ -93,7 +93,7 @@ from PyQt6.QtGui import QPixmap # To create pixmaps from picture files
 
 ...
 
-# Class for the main window
+## Class for the main window
 class MainWindow(QtWidgets.QMainWindow):
 
     # Constructor method
